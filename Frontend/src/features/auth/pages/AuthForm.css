@@ -1,0 +1,112 @@
+/* Center the form on the page */
+main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #f8f9fa; /* Professional neutral gray */
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Form Card Style */
+.form-container {
+  background-color: #ffffff;
+  padding: 40px;
+  border: 1px solid #e2e8f0; /* Crisp border for a formal look */
+  border-radius: 4px; /* Sharper corners */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); /* Softer, more subtle shadow */
+  width: 100%;
+  max-width: 400px;
+}
+
+/* Title */
+.form-container h1 {
+  text-align: center;
+  color: #1e293b; /* Deep slate */
+  margin-top: 0;
+  margin-bottom: 32px;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+/* Form Group Spacing */
+.form-group {
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Labels */
+.form-group label {
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #475569;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Input Fields */
+.form-group input {
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px; /* Sharper corners */
+  font-size: 15px;
+  color: #1e293b;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Input Focus State */
+.form-group input:focus {
+  outline: none;
+  border-color: #0f172a; /* Formal navy/slate focus */
+  box-shadow: 0 0 0 1px #0f172a;
+}
+
+/* Button Styles */
+.button.primary-button {
+  width: 100%;
+  padding: 14px;
+  background-color: #0f172a; /* Corporate Navy/Slate */
+  color: #ffffff;
+  border: none;
+  border-radius: 4px; /* Sharper corners */
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  margin-top: 8px;
+}
+
+/* Button Hover State */
+.button.primary-button:hover {
+  background-color: #334155; /* Lighter slate on hover */
+}
+
+/* Button Active/Click State */
+.button.primary-button:active {
+  background-color: #000000;
+}
+
+/* Footer Text & Links */
+.form-container p {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.link {
+  color: #0f172a;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}

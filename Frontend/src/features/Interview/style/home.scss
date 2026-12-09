@@ -1,0 +1,218 @@
+
+.home {
+    min-height: 100vh;
+    width: 100%;
+    padding: 60px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+
+    background: #0f172a;
+    color: #f8fafc;
+    box-sizing: border-box;
+
+    .left,
+    .right {
+        flex: 1;
+        min-width: 0;
+        background: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 18px;
+        padding: 30px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .left {
+        height: 520px;
+        display: flex;
+
+        textarea {
+            width: 100%;
+            height: 100%;
+            resize: none;
+        }
+    }
+
+    .right {
+        min-height: 520px;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    textarea {
+        background: #0f172a;
+        border: 1px solid #475569;
+        border-radius: 12px;
+        padding: 18px;
+        color: #f8fafc;
+        font-family: inherit;
+        font-size: 15px;
+        line-height: 1.6;
+        outline: none;
+        box-sizing: border-box;
+        transition: border 0.25s ease, box-shadow 0.25s ease;
+
+        &::placeholder {
+            color: #94a3b8;
+        }
+
+        &:focus {
+            border-color: #818cf8;
+            box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.15);
+        }
+    }
+
+    .input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+
+        label {
+            font-size: 15px;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 15px;
+            background: #0f172a;
+            border: 1px dashed #64748b;
+            border-radius: 12px;
+            color: #cbd5e1;
+            cursor: pointer;
+            box-sizing: border-box;
+
+            &::file-selector-button {
+                background: #6366f1;
+                color: white;
+                border: none;
+                padding: 9px 15px;
+                border-radius: 7px;
+                margin-right: 15px;
+                cursor: pointer;
+                font-weight: 600;
+            }
+
+            &:hover {
+                border-color: #818cf8;
+            }
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 190px;
+            resize: vertical;
+        }
+    }
+
+    .generate-btn {
+        width: 100%;
+        padding: 16px;
+        margin-top: auto;
+        border: none;
+        border-radius: 10px;
+
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        color: white;
+
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+        &:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.35);
+        }
+
+        &:active {
+            transform: translateY(0);
+        }
+    }
+}
+
+// Responsive design
+@media (max-width: 850px) {
+    .home {
+        flex-direction: column;
+        padding: 35px 5%;
+        align-items: stretch;
+
+        .left,
+        .right {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .left {
+            height: 350px;
+        }
+
+        .right {
+            min-height: auto;
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .home {
+        padding: 20px 4%;
+        gap: 20px;
+
+        .left,
+        .right {
+            padding: 20px;
+            border-radius: 14px;
+        }
+
+        .left {
+            height: 300px;
+        }
+
+        .generate-btn {
+            font-size: 14px;
+        }
+    }
+}
+
+.generate-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.2s ease;
+
+    &:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+        transform: none;
+    }
+}
+
+.loading-spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    flex-shrink: 0;
+}
+
+.generating-message {
+    margin-top: 12px;
+    color: #a5a5b5;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
