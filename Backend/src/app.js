@@ -4,10 +4,15 @@ const app = express();
 const cors = require('cors');
 app.use(express.json());
 app.use(cookieParser());
+
 app.use(cors({
-    origin: 'http://localhost:5173',
-    credentials: true,
-  }));
+    origin: [
+        'http://localhost:5173',
+        'https://career-sync-three-phi.vercel.app'
+    ],
+    credentials: true
+}));
+
 
 //all routes
 const authRouter = require('./routes/auth.routes');
