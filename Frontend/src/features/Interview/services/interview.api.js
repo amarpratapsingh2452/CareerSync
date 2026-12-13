@@ -1,11 +1,14 @@
 import axios from 'axios';
 
-const API_BASE_URL = 'http://localhost:3000/api/interview';
+const API_BASE_URL = `${import.meta.env.VITE_API_URL}/api`;
+
+const INTERVIEW_API_URL = `${API_BASE_URL}/interview`;
+const AUTH_API_URL = `${API_BASE_URL}/auth`;
 
 // 1. Generate Interview Report
 export const generateInterviewReport = async (formData) => {
     const response = await axios.post(
-        `${API_BASE_URL}/`,
+        `${INTERVIEW_API_URL}/`,
         formData,
         {
             withCredentials: true
@@ -17,19 +20,21 @@ export const generateInterviewReport = async (formData) => {
 // 2. Get User Report History
 export const getReportHistory = async () => {
     const response = await axios.get(
-        `${API_BASE_URL}/history`,
+        `${INTERVIEW_API_URL}/history`,
         {
             withCredentials: true
         }
     );
     return response.data;
 };
-//3. Logout User
+
+// 3. Logout User
 export const logoutUser = async () => {
     const response = await axios.get(
-        'http://localhost:3000/api/auth/logout', 
-        {}, 
-        { withCredentials: true }
+        `${AUTH_API_URL}/logout`,
+        {
+            withCredentials: true
+        }
     );
     return response.data;
 };
