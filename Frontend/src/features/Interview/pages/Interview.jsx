@@ -50,7 +50,6 @@ useEffect(() => {
     };
 
     fetchReport();
-}, [InterviewId]);
     }, [InterviewId]);
 
     const sections = [
