@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router'; 
 import { generateInterviewReport } from '../services/interview.api'; 
 import { logoutUser } from '../services/interview.api'; // Import the logout function
-import '../style/Home.scss';
+import '../style/home.scss';
 
 const Home = () => {
     const navigate = useNavigate();
