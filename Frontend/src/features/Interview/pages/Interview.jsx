@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router";
 import axios from "axios";
@@ -15,41 +14,43 @@ const Interview = () => {
 
     const [loading, setLoading] = useState(!location.state?.interviewReport);
     const [error, setError] = useState("");
+    const API_BASE_URL = `${import.meta.env.VITE_API_URL}/api/interview`;
 
     // Fetch report if page is refreshed or opened directly
-    useEffect(() => {
-        if (!InterviewId) {
-            setError("Invalid interview report ID.");
+useEffect(() => {
+    if (!InterviewId) {
+        setError("Invalid interview report ID.");
+        setLoading(false);
+        return;
+    }
+
+    if (report) {
+        setLoading(false);
+        return;
+    }
+
+    const fetchReport = async () => {
+        try {
+            const response = await axios.get(
+                `${API_BASE_URL}/${InterviewId}`,
+                { withCredentials: true }
+            );
+
+            setReport(response.data.interviewReport);
+        } catch (err) {
+            console.error("Error fetching interview report:", err);
+
+            setError(
+                err.response?.data?.message ||
+                "Failed to load interview report."
+            );
+        } finally {
             setLoading(false);
-            return;
         }
+    };
 
-        if (report) {
-            setLoading(false);
-            return;
-        }
-
-        const fetchReport = async () => {
-            try {
-                const response = await axios.get(
-                    `http://localhost:3000/api/interview/${InterviewId}`,
-                    { withCredentials: true }
-                );
-
-                setReport(response.data.interviewReport);
-            } catch (err) {
-                console.error("Error fetching interview report:", err);
-
-                setError(
-                    err.response?.data?.message ||
-                    "Failed to load interview report."
-                );
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchReport();
+    fetchReport();
+}, [InterviewId]);
     }, [InterviewId]);
 
     const sections = [
