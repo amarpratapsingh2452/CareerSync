@@ -1,9 +1,10 @@
 import axios from 'axios';
+const API_BASE_URL = (
+    import.meta.env.VITE_API_URL || ''
+).replace(/\/+$/, '');
 
-const API_BASE_URL = `${import.meta.env.VITE_API_URL}/api`;
-
-const INTERVIEW_API_URL = `${API_BASE_URL}/interview`;
-const AUTH_API_URL = `${API_BASE_URL}/auth`;
+const INTERVIEW_API_URL = `${API_BASE_URL}/api/interview`;
+const AUTH_API_URL = `${API_BASE_URL}/api/auth`;
 
 // 1. Generate Interview Report
 export const generateInterviewReport = async (formData) => {
