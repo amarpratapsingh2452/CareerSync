@@ -2,6 +2,13 @@ const userModel = require("../models/user.model");
 const blacklistModel = require("../models/blacklist.model");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+const cookieOptions = {
+    httpOnly: true,
+    secure: true,
+    sameSite: "none",
+    path: "/",
+    maxAge: 24 * 60 * 60 * 1000
+};
 /**
  * 
  * @name registerUser
@@ -29,7 +36,7 @@ async function registerUser(req, res) {
 
     const token = jwt.sign({ id: user._id , username: user.username , email: user.email }, process.env.JWT_SECRET, { expiresIn: "1d" });
 
-    res.cookie("token", token);
+    res.cookie("token", token, cookieOptions);
     res.status(201).json({
         message: "User registered successfully",
         user: {
@@ -65,7 +72,7 @@ async function loginUser(req, res) {
     }
 
     const token = jwt.sign({ id: user._id , username: user.username , email: user.email }, process.env.JWT_SECRET, { expiresIn: "1d" });
-    res.cookie("token", token);
+    res.cookie("token", token, cookieOptions);
 
     res.status(200).json({
         message: "User logged in successfully",
@@ -88,8 +95,12 @@ async function logoutUser(req, res) {
     await blacklistModel.create({ token });
 
     // Clear the token cookie
-    res.clearCookie("token");
-
+   res.clearCookie("token", {
+    httpOnly: true,
+    secure: true,
+    sameSite: "none",
+    path: "/"
+});
     res.status(200).json({ message: "User logged out successfully" });
 }
 
