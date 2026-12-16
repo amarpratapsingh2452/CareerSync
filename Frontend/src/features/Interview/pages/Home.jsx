@@ -1,15 +1,17 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router'; 
-import { generateInterviewReport } from '../services/interview.api'; 
-import { logoutUser } from '../services/interview.api'; // Import the logout function
+import React, { useRef, useState } from 'react';
+import { useNavigate } from 'react-router';
+import { UploadCloud, FileText, History as HistoryIcon, LogOut } from 'lucide-react';
+import { generateInterviewReport, logoutUser } from '../services/interview.api';
 import '../style/home.scss';
 
 const Home = () => {
     const navigate = useNavigate();
     const [isGenerating, setIsGenerating] = useState(false);
+    const [fileName, setFileName] = useState('');
+    const [dragOver, setDragOver] = useState(false);
+    const fileRef = useRef(null);
 
     const handleGenerate = async () => {
-        // ... (Keep your existing handleGenerate code exactly as it is)
         const jobDescription = document.getElementById('jobDescription').value;
         const selfDescription = document.getElementById('selfDescription').value;
         const resume = document.getElementById('resume').files[0];
@@ -44,94 +46,114 @@ const Home = () => {
         }
     };
 
-    // --- NEW LOGOUT HANDLER ---
     const handleLogout = async () => {
         try {
             await logoutUser();
-            // Force reload or navigate to clear any local state
-            navigate('/login'); 
         } catch (error) {
-            console.error("Logout failed", error);
-            // Even if backend fails, navigate to login
-            navigate('/login');
+            console.error('Logout failed', error);
+        }
+        navigate('/login');
+    };
+
+    const handleDrop = (e) => {
+        e.preventDefault();
+        setDragOver(false);
+        if (isGenerating) return;
+        const file = e.dataTransfer.files?.[0];
+        if (file) {
+            fileRef.current.files = e.dataTransfer.files;
+            setFileName(file.name);
         }
     };
 
     return (
-        <main className="home">
-            {/* Top Right Buttons */}
-            <div style={{ position: 'absolute', top: '1rem', right: '1rem', display: 'flex', gap: '10px' }}>
-                <button 
-                    onClick={() => navigate('/interview/history')}
-                    style={{ padding: '8px 16px', cursor: 'pointer' }}
-                >
-                    My Reports
-                </button>
-                
-                {/* NEW LOGOUT BUTTON */}
-                <button 
-                    onClick={handleLogout}
-                    style={{ padding: '8px 16px', cursor: 'pointer', backgroundColor: '#ff4d4d', color: 'white', border: 'none' }}
-                >
-                    Logout
-                </button>
-            </div>
-
-            {/* ... (Keep the rest of your textareas and buttons exactly the same) ... */}
-            <div className="left">
-                <textarea
-                    name="jobDescription"
-                    placeholder="Enter Job Description"
-                    id="jobDescription"
-                    disabled={isGenerating}
-                />
-            </div>
-
-            <div className="right">
-                <div className="input-group">
-                    <label htmlFor="resume">Upload Resume</label>
-                    <input
-                        type="file"
-                        name="resume"
-                        id="resume"
-                        accept=".pdf"
-                        disabled={isGenerating}
-                    />
+        <div className="home-page">
+            <nav className="home-nav">
+                <div className="logo">Interview Prep</div>
+                <div className="nav-actions">
+                    <button className="nav-btn" onClick={() => navigate('/interview/history')}>
+                        <HistoryIcon size={16} /> My Reports
+                    </button>
+                    <button className="nav-btn danger" onClick={handleLogout}>
+                        <LogOut size={16} /> Logout
+                    </button>
                 </div>
+            </nav>
 
-                <div className="input-group">
-                    <label htmlFor="selfDescription">Self Description</label>
+            <header className="home-intro">
+                <h1>Create your <span>interview report</span></h1>
+                <p>Paste the job description, upload your resume, and we'll prepare you for the interview.</p>
+            </header>
+
+            <main className="home">
+                <div className="left">
                     <textarea
-                        name="selfDescription"
-                        placeholder="Enter Self Description"
-                        id="selfDescription"
+                        name="jobDescription"
+                        placeholder="Paste the job description here..."
+                        id="jobDescription"
                         disabled={isGenerating}
                     />
                 </div>
 
-                <button
-                    className="generate-btn"
-                    onClick={handleGenerate}
-                    disabled={isGenerating}
-                >
-                    {isGenerating ? (
-                        <>
-                            <span className="loading-spinner"></span>
-                            Generating Report...
-                        </>
-                    ) : (
-                        'Generate Interview Report'
-                    )}
-                </button>
+                <div className="right">
+                    <div className="input-group">
+                        <label htmlFor="resume">Upload Resume</label>
+                        <label
+                            htmlFor="resume"
+                            className={`dropzone ${dragOver ? 'over' : ''} ${fileName ? 'has-file' : ''}`}
+                            onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
+                            onDragLeave={() => setDragOver(false)}
+                            onDrop={handleDrop}
+                        >
+                            {fileName ? <FileText size={28} /> : <UploadCloud size={28} />}
+                            <span className="dz-title">{fileName || 'Drag & drop your resume'}</span>
+                            <span className="dz-sub">{fileName ? 'Click to replace' : 'or click to browse — PDF only'}</span>
+                        </label>
+                        <input
+                            ref={fileRef}
+                            type="file"
+                            name="resume"
+                            id="resume"
+                            accept=".pdf"
+                            hidden
+                            disabled={isGenerating}
+                            onChange={(e) => setFileName(e.target.files[0]?.name || '')}
+                        />
+                    </div>
 
-                {isGenerating && (
-                    <p className="generating-message">
-                        Analyzing your resume and job description.
-                        This may take a little while. Please don't close this page.
-                    </p>
-                )}
-            </div>
-        </main>
+                    <div className="input-group">
+                        <label htmlFor="selfDescription">Self Description</label>
+                        <textarea
+                            name="selfDescription"
+                            placeholder="Tell us about your skills, experience and goals..."
+                            id="selfDescription"
+                            disabled={isGenerating}
+                        />
+                    </div>
+
+                    <button
+                        className="generate-btn"
+                        onClick={handleGenerate}
+                        disabled={isGenerating}
+                    >
+                        {isGenerating ? (
+                            <>
+                                <span className="loading-spinner"></span>
+                                Analyzing your resume...
+                            </>
+                        ) : (
+                            'Generate Interview Report'
+                        )}
+                    </button>
+
+                    {isGenerating && (
+                        <p className="generating-message">
+                            This may take a little while. Please don't close this page.
+                        </p>
+                    )}
+                </div>
+            </main>
+        </div>
     );
 };
 
