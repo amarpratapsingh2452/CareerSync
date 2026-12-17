@@ -3,6 +3,12 @@ import { useNavigate } from 'react-router';
 import { UploadCloud, FileText, History as HistoryIcon, LogOut } from 'lucide-react';
 import { generateInterviewReport, logoutUser } from '../services/interview.api';
 import '../style/home.scss';
+import { useAuth } from '../../auth/useAuth';
+const { handleLogout: logout } = useAuth();
+const handleLogout = async () => {
+    await logout();
+    navigate('/login');
+};
 
 const Home = () => {
     const navigate = useNavigate();
