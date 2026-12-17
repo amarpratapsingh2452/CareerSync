@@ -25,5 +25,9 @@ export const router = createBrowserRouter([
     {
         path: '/interview/history',
         element: <Protected><History /></Protected>
+    },
+    {
+        path:'/interview/Landing',
+        element: <Landing/>
     }
 ])
