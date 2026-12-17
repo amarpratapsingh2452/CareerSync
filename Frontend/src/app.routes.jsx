@@ -5,6 +5,7 @@ import Protected from "./features/auth/components/Protected";
 import Home from "./features/Interview/pages/Home";
 import Interview from "./features/Interview/pages/Interview";
 import History from './features/Interview/pages/History';
+import Landing from './features/Interview/pages/Landing';
 export const router = createBrowserRouter([
     {
         path: "/register",
