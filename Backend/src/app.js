@@ -8,7 +8,8 @@ app.use(cookieParser());
 app.use(cors({
     origin: [
         'http://localhost:5173',
-        'https://career-sync-three-phi.vercel.app'
+        'https://career-sync-three-phi.vercel.app',
+        'https://career-sync-git-testing-amar-pratap-singhs-projects.vercel.app'
     ],
     credentials: true
 }));
