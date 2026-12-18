@@ -1,17 +1,13 @@
 import React, { useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { UploadCloud, FileText, History as HistoryIcon, LogOut } from 'lucide-react';
-import { generateInterviewReport, logoutUser } from '../services/interview.api';
+import { generateInterviewReport } from '../services/interview.api';
 import '../style/home.scss';
 import { useAuth } from '../../auth/useAuth';
-const { handleLogout: logout } = useAuth();
-const handleLogout = async () => {
-    await logout();
-    navigate('/login');
-};
 
 const Home = () => {
     const navigate = useNavigate();
+    const { handleLogout: logout } = useAuth(); 
     const [isGenerating, setIsGenerating] = useState(false);
     const [fileName, setFileName] = useState('');
     const [dragOver, setDragOver] = useState(false);
@@ -53,12 +49,8 @@ const Home = () => {
     };
 
     const handleLogout = async () => {
-        try {
-            await logoutUser();
-        } catch (error) {
-            console.error('Logout failed', error);
-        }
-        navigate('/login');
+    await logout();
+    navigate('/login');
     };
 
     const handleDrop = (e) => {
