@@ -46,7 +46,7 @@ const History = () => {
               <FileText size={40} />
               <h3>No reports yet</h3>
               <p>Generate your first interview report and it will show up here.</p>
-              <button className="btn-view" onClick={() => navigate('/')}>Generate a report</button>
+              <button className="btn-view" onClick={() => navigate('/generate')}>Generate a report</button>
             </div>
           ) : (
             reports.map((report) => (
