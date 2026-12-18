@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import "../style/landing.scss";
 
-import { useAuth } from '../../auth/useAuth';
+import { useAuth } from "../../auth/useAuth";
 
 const steps = [
     { icon: Upload, title: "Upload your resume", text: "Drop in your PDF resume and tell us a little about yourself." },
@@ -32,6 +32,7 @@ const features = [
 const Landing = () => {
     const navigate = useNavigate();
     const { user, loading, handleLogout } = useAuth();
+
     // Fade-in on scroll
     useEffect(() => {
         const items = document.querySelectorAll(".landing .reveal");
@@ -58,20 +59,24 @@ const Landing = () => {
             <div className="glow glow-1" />
             <div className="glow glow-2" />
 
-            {loading ? (
-    // keeps the layout stable while /me is loading, so the wrong button never flashes
-    <button className="btn-ghost" style={{ visibility: "hidden" }} disabled>
-        Sign in
-    </button>
-) : user ? (
-    <button className="btn-ghost" onClick={handleLogout}>
-        Logout
-    </button>
-) : (
-    <button className="btn-ghost" onClick={() => navigate("/login")}>
-        Sign in
-    </button>
-)}
+            <header className="l-nav">
+                <div className="logo">Interview Prep</div>
+
+                {loading ? (
+                    // Keeps the layout stable while /me is loading, so the wrong button never flashes
+                    <button className="btn-ghost" style={{ visibility: "hidden" }} disabled>
+                        Sign in
+                    </button>
+                ) : user ? (
+                    <button className="btn-ghost" onClick={handleLogout}>
+                        Logout
+                    </button>
+                ) : (
+                    <button className="btn-ghost" onClick={() => navigate("/login")}>
+                        Sign in
+                    </button>
+                )}
+            </header>
 
             {/* HERO */}
             <section className="hero">
