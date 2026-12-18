@@ -11,7 +11,7 @@ const Login = () => {
         e.preventDefault();
         try{
         await handleLogin({ email, password });
-        navigate('/');
+        navigate('/generate');
         }
         catch (error) {
             console.error('Login failed:', error);
