@@ -50,7 +50,7 @@ const Landing = () => {
         return () => observer.disconnect();
     }, []);
 
-    const goStart = () => navigate("/"); // protected route -> login if not authenticated
+    const goStart = () => navigate("/generate"); // protected route -> login if not authenticated
     const scrollToHow = () =>
         document.getElementById("how")?.scrollIntoView({ behavior: "smooth" });
 
