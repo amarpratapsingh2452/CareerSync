@@ -129,7 +129,7 @@ useEffect(() => {
             <div className="interview-empty">
                 <h2>No Interview Report Found</h2>
                 <p>{error || "Please generate an interview report first."}</p>
-                <button onClick={() => navigate("/")}>
+                <button onClick={() => navigate("/generate")}>
                     Go Back Home
                 </button>
             </div>
