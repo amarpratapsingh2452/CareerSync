@@ -66,18 +66,6 @@ const Home = () => {
 
     return (
         <div className="home-page">
-            <nav className="home-nav">
-                <div className="logo">Interview Prep</div>
-                <div className="nav-actions">
-                    <button className="nav-btn" onClick={() => navigate('/interview/history')}>
-                        <HistoryIcon size={16} /> My Reports
-                    </button>
-                    <button className="nav-btn danger" onClick={handleLogout}>
-                        <LogOut size={16} /> Logout
-                    </button>
-                </div>
-            </nav>
-
             <header className="home-intro">
                 <h1>Create your <span>interview report</span></h1>
                 <p>Paste the job description, upload your resume, and we'll prepare you for the interview.</p>
