@@ -142,7 +142,7 @@ useEffect(() => {
             {/* Sidebar Navigation */}
             <aside className="interview-sidebar">
                 <div className="sidebar-heading">
-                    <h2>Interview Prep</h2>
+                    <h2>Career Sync</h2>
                     <p>Your personalized report</p>
                 </div>
 
