@@ -153,7 +153,7 @@ const Landing = () => {
                 </button>
             </section>
 
-            <footer className="l-footer">© {new Date().getFullYear()} Interview Prep</footer>
+            <footer className="l-footer">© {new Date().getFullYear()} Career Sync</footer>
         </div>
     );
 };
