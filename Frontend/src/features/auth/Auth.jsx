@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router';
-import { useAuth } from '../useAuth.js';
+import { useAuth } from './useAuth.js';
 import './Auth.scss';
 
 // One page for both Login and Register.
