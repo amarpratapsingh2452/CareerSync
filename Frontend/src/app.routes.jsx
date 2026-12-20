@@ -2,7 +2,7 @@ import { createBrowserRouter, Navigate } from "react-router";
 
 import Auth from "./features/auth/Auth";
 import Protected from "./features/auth/components/Protected";
-import Layout from "./features/auth/components/Layout";
+import Layout from "./components/Layout";
 
 import Landing from "./features/Interview/pages/Landing";
 import Home from "./features/Interview/pages/Home";
