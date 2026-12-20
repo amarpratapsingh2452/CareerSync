@@ -1,11 +1,13 @@
 import React, { useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { UploadCloud, FileText, History as HistoryIcon, LogOut } from 'lucide-react';
-import { generateInterviewReport, logoutUser } from '../services/interview.api';
+import { generateInterviewReport } from '../services/interview.api';
 import '../style/home.scss';
+import { useAuth } from '../../auth/useAuth';
 
 const Home = () => {
     const navigate = useNavigate();
+    const { handleLogout: logout } = useAuth(); 
     const [isGenerating, setIsGenerating] = useState(false);
     const [fileName, setFileName] = useState('');
     const [dragOver, setDragOver] = useState(false);
@@ -47,12 +49,8 @@ const Home = () => {
     };
 
     const handleLogout = async () => {
-        try {
-            await logoutUser();
-        } catch (error) {
-            console.error('Logout failed', error);
-        }
-        navigate('/login');
+    await logout();
+    navigate('/login');
     };
 
     const handleDrop = (e) => {
@@ -68,18 +66,6 @@ const Home = () => {
 
     return (
         <div className="home-page">
-            <nav className="home-nav">
-                <div className="logo">Interview Prep</div>
-                <div className="nav-actions">
-                    <button className="nav-btn" onClick={() => navigate('/interview/history')}>
-                        <HistoryIcon size={16} /> My Reports
-                    </button>
-                    <button className="nav-btn danger" onClick={handleLogout}>
-                        <LogOut size={16} /> Logout
-                    </button>
-                </div>
-            </nav>
-
             <header className="home-intro">
                 <h1>Create your <span>interview report</span></h1>
                 <p>Paste the job description, upload your resume, and we'll prepare you for the interview.</p>

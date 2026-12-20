@@ -129,7 +129,7 @@ useEffect(() => {
             <div className="interview-empty">
                 <h2>No Interview Report Found</h2>
                 <p>{error || "Please generate an interview report first."}</p>
-                <button onClick={() => navigate("/")}>
+                <button onClick={() => navigate("/generate")}>
                     Go Back Home
                 </button>
             </div>
@@ -142,7 +142,7 @@ useEffect(() => {
             {/* Sidebar Navigation */}
             <aside className="interview-sidebar">
                 <div className="sidebar-heading">
-                    <h2>Interview Prep</h2>
+                    <h2>Career Sync</h2>
                     <p>Your personalized report</p>
                 </div>
 

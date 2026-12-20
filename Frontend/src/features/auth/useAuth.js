@@ -59,18 +59,17 @@ export const useAuth = () => {
   };
 
   // 4. Logout Logic
-  const handleLogout = async () => {
-    try {
-      setLoading(true);
-        await logout();
-      setUser(null);
-    } catch (error) {
-      console.error('Logout failed:', error);
-      throw error;
-    } finally {
-      setLoading(false);
-    }
-  };
+const handleLogout = async () => {
+  try {
+    setLoading(true);
+    await logout();
+  } catch (error) {
+    console.error('Logout failed:', error);
+  } finally {
+    setUser(null);      // always clear locally, even if the request failed
+    setLoading(false);
+  }
+};
 
   return { 
     user, 

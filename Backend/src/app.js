@@ -1,6 +1,12 @@
 const express = require('express');
 const cookieParser = require('cookie-parser');
 const app = express();
+app.get('/health', (req, res) => {
+    res.status(200).json({
+        status: 'OK',
+        message: 'CareerSync backend is running'
+    });
+});
 const cors = require('cors');
 app.use(express.json());
 app.use(cookieParser());
