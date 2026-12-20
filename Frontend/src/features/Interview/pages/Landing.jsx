@@ -59,24 +59,7 @@ const Landing = () => {
             <div className="glow glow-1" />
             <div className="glow glow-2" />
 
-            <header className="l-nav">
-                <div className="logo">Interview Prep</div>
 
-                {loading ? (
-                    // Keeps the layout stable while /me is loading, so the wrong button never flashes
-                    <button className="btn-ghost" style={{ visibility: "hidden" }} disabled>
-                        Sign in
-                    </button>
-                ) : user ? (
-                    <button className="btn-ghost" onClick={handleLogout}>
-                        Logout
-                    </button>
-                ) : (
-                    <button className="btn-ghost" onClick={() => navigate("/login")}>
-                        Sign in
-                    </button>
-                )}
-            </header>
 
             {/* HERO */}
             <section className="hero">
