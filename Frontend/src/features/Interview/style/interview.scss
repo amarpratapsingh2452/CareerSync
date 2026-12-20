@@ -14,7 +14,7 @@
         top: var(--nav-h);
         left: 0;
         width: 260px;
-        height: calc(100vh-var(--nav-h));
+        height: calc(100vh - var(--nav-h));
         padding: 30px 20px;
         background: #111c32;
         border-right: 1px solid #334155;
@@ -90,7 +90,7 @@
     }
 
     .report-section {
-        scroll-margin-top: calc(var(--nav-h)+30px);
+        scroll-margin-top: calc(var(--nav-h) + 30px);
         margin-bottom: 85px;
     }
 
