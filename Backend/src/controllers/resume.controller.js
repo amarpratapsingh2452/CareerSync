@@ -1,5 +1,6 @@
 const pdfParse = require("pdf-parse");
 const generateResumeHtml = require("../services/resume.service");
+const Resume = require("../models/resume.model");
 
 async function generateResumeController(req, res) {
     try {
@@ -32,9 +33,16 @@ async function generateResumeController(req, res) {
             selfDescription
         );
 
-        return res.status(200).json({
-            message: "Tailored resume generated successfully.",
-            html
+        const savedResume = await Resume.create({
+            html,
+            user: req.user.id
+        });
+
+        return res.status(201).json({
+            message: "Tailored resume generated and saved successfully.",
+            resumeId: savedResume._id,
+            html: savedResume.html,
+            createdAt: savedResume.createdAt
         });
     } catch (error) {
         console.error("Resume generation error:", error);
